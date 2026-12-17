@@ -1,0 +1,30 @@
+{
+  "raw_rows": 246091,
+  "valid_area_prod_rows": 238828,
+  "top10_crops_rows": 96610,
+  "biologically_valid_rows": 96485,
+  "after_weather_join_rows": 96485,
+  "final_curated_rows": 86865,
+  "n_states": 33,
+  "n_districts": 640,
+  "n_crops": 10,
+  "year_min": 1998,
+  "year_max": 2015,
+  "coord_match_counts": {
+    "exact": 75915,
+    "state_centroid": 7038,
+    "alias": 3912
+  },
+  "crop_counts": {
+    "Rice": 13739,
+    "Maize": 12362,
+    "Moong (Green Gram)": 8895,
+    "Urad": 8665,
+    "Groundnut": 7812,
+    "Sesamum": 7776,
+    "Wheat": 7235,
+    "Sugarcane": 6948,
+    "Rapeseed & Mustard": 6773,
+    "Arhar / Tur": 6660
+  }
+}

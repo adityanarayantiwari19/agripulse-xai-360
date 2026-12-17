@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriPulse — Explainable Crop Yield Intelligence &amp; Agronomic Decision Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <!-- Top Editorial Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">🌿</span>
+        <span>AgriPulse <span class="serif-italic" style="font-size:1.35rem;color:#2d6a4f;">360</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#approach">Approach</a>
+        <a href="#crops">Crop Portfolio</a>
+        <a href="#studio">Yield Studio</a>
+        <a href="#geo">Geo Explorer</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#xai">XAI &amp; Lift</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#studio" class="btn btn-primary">Launch Yield Studio →</a>
+    </div>
+  </header>
+
+  <!-- Full-Bleed Farm & Tractor Hero -->
+  <section id="top" class="hero-wrap">
+    <div class="container">
+      <div class="hero-card">
+        <img src="/assets/images/hero_tractor_farm.jpg" alt="Modern tractor cultivating sunlit green farmlands at golden hour" class="hero-bg" />
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <span class="eyebrow-pill">
+            <span>🛰️</span>
+            <span>86,865 Curated Indian Records · Govt. APY + NASA POWER MERRA-2</span>
+          </span>
+          <h1 class="hero-title">
+            Smarter Harvests Through <span class="serif-italic">Explainable</span> Field Intelligence.
+          </h1>
+          <p class="hero-sub">
+            Replacing outdated linear and random-forest prototypes with Optuna-tuned CatBoost, LightGBM,
+            XGBoost 3.x, PyTorch FT-Transformer, and Mondrian Conformal Prediction across 640 Indian districts.
+          </p>
+          <div class="hero-actions">
+            <a href="#studio" class="btn btn-emerald">Predict District Yield</a>
+            <a href="#benchmarks" class="btn btn-glass">Compare Published Papers</a>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-stat">
+            <div class="hero-stat-label">Curated Multi-Source Panel</div>
+            <div class="hero-stat-val" id="kpi-rows">86,865</div>
+            <div class="hero-stat-note">33 States · 640 Districts · 10 Crops</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-label">AgroFormer-Stack R²</div>
+            <div class="hero-stat-val" id="kpi-r2">0.9625</div>
+            <div class="hero-stat-note" id="kpi-rmse-gain">-18.3% RMSE vs. Old Paper RF</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-label">vs. Yenkikar et al. (2025)</div>
+            <div class="hero-stat-val" id="kpi-mae">0.803 t/ha</div>
+            <div class="hero-stat-note" id="kpi-yenkikar-gain">-36.9% RMSE · -26.1% MAE</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-label">Decision Yield Lift</div>
+            <div class="hero-stat-val" id="kpi-lift">+24.4%</div>
+            <div class="hero-stat-note" id="kpi-picp">91.0% Conformal Coverage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Mission & 4 Engineering Pillars -->
+  <section id="approach" class="section">
+    <div class="container about-grid">
+      <div class="about-callout">
+        <span class="section-kicker">Why We Rebuilt From Scratch</span>
+        <h2 class="section-title">Beyond Legacy Black-Box Prototypes.</h2>
+        <p>
+          Legacy crop-yield projects rely on 2001-era Random Forests, random row-wise splits that leak
+          future climate trajectories, and raw target scales distorted by incompatible crop units.
+          <strong>AgriPulse 360</strong> introduces <em>Crop-Normalized Huber Residual Anchoring</em> fused with
+          271 NASA POWER satellite soil-wetness and weather grid cells—delivering verified skill gains over
+          prior-year persistence and published academic benchmarks.
+        </p>
+        <div class="pill-list">
+          <span class="tag-chip">Strict Past-Only Lags (k ≥ 1)</span>
+          <span class="tag-chip">2013–2015 Future Holdout</span>
+          <span class="tag-chip">5-Fold State-Held-Out Spatial CV</span>
+          <span class="tag-chip">Zero Synthetic Data</span>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon">⚡</div>
+          <h3>Trending GBDT + Tabular DL</h3>
+          <p>Optuna-tuned LightGBM, XGBoost 3.x, and CatBoost combined with PyTorch FT-Transformer &amp; TabGatedNet.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🎯</div>
+          <h3>Mondrian 90% Conformal CI</h3>
+          <p>Crop-conditional split conformal calibration guarantees finite-sample coverage across Cereals, Pulses, Oilseeds &amp; Sugarcane.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🛰️</div>
+          <h3>NASA POWER Soil &amp; Climate</h3>
+          <p>Phenology-aligned Kharif, Rabi, Summer, and Whole-Year rainfall, thermal extremes, solar radiation, and root-zone wetness.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🌾</div>
+          <h3>Prescriptive Crop Switching</h3>
+          <p>TreeSHAP driver attribution paired with standardized Z-advantage crop ranking boosts multi-crop yield by +24.4%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Crop Photography Portfolio -->
+  <section id="crops" class="section section-warm">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Validated 10-Crop Coverage</span>
+          <h2 class="section-title">Explore India's Principal <span class="serif-italic">Agricultural</span> Crops</h2>
+        </div>
+        <p class="section-desc">
+          Select any crop card below to pre-load its flagship district and live agro-climatic parameters directly into the interactive Yield Studio.
+        </p>
+      </div>
+
+      <div class="crop-gallery" id="crop-gallery">
+        <!-- Populated dynamically with real metrics + crop photography -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Yield Studio (Deep Botanical Forest Band) -->
+  <section id="studio" class="section section-forest">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Real-Time Multi-Model Inference</span>
+          <h2 class="section-title">Interactive Yield &amp; <span class="serif-italic">What-If</span> Decision Studio</h2>
+        </div>
+        <p class="section-desc">
+          Adjust rainfall, peak heat, or surface soil wetness (<code>GWETTOP</code>) to simulate seasonal shocks, inspect Mondrian 90% uncertainty bounds, and view local TreeSHAP explanations.
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-controls">
+          <h3>Field &amp; Climate Inputs</h3>
+
+          <div class="field-group">
+            <label for="preset-select">Quick Benchmark Scenario</label>
+            <select id="preset-select">
+              <option value="punjab">Punjab — Ludhiana (Wheat, Rabi High-Yield)</option>
+              <option value="maharashtra">Maharashtra — Nagpur (Rice, Kharif Drought)</option>
+              <option value="up">Uttar Pradesh — Meerut (Sugarcane, Heat Watch)</option>
+              <option value="mp">Madhya Pradesh — Indore (Maize, Kharif)</option>
+              <option value="gujarat">Gujarat — Junagadh (Groundnut, Kharif)</option>
+            </select>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="in-state">State / UT</label>
+              <select id="in-state"></select>
+            </div>
+            <div class="field-group">
+              <label for="in-district">District</label>
+              <select id="in-district"></select>
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="in-crop">Crop</label>
+              <select id="in-crop"></select>
+            </div>
+            <div class="field-group">
+              <label for="in-season">Season</label>
+              <select id="in-season"></select>
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="in-area">Sown Area (ha)</label>
+              <input id="in-area" type="number" min="1" max="1000000" step="50" value="1000" />
+            </div>
+            <div class="field-group">
+              <label for="in-year">Forecast Year</label>
+              <input id="in-year" type="number" min="2013" max="2026" value="2015" />
+            </div>
+          </div>
+
+          <label class="toggle-box">
+            <input type="checkbox" id="in-weather-only" />
+            <span>Zero-Lag Climate-Only Mode (Unseen Region)</span>
+          </label>
+
+          <div class="field-group">
+            <label><span>Seasonal Rainfall</span><span class="mono" id="val-rain">750 mm</span></label>
+            <input id="in-rain" type="range" min="20" max="3500" step="10" value="750" />
+          </div>
+          <div class="field-group">
+            <label><span>Peak Max Temp</span><span class="mono" id="val-tmax">34.0 °C</span></label>
+            <input id="in-tmax" type="range" min="15" max="48" step="0.5" value="34" />
+          </div>
+          <div class="field-group">
+            <label><span>Min Temp</span><span class="mono" id="val-tmin">16.0 °C</span></label>
+            <input id="in-tmin" type="range" min="0" max="32" step="0.5" value="16" />
+          </div>
+          <div class="field-group">
+            <label><span>Surface Soil Wetness (GWETTOP)</span><span class="mono" id="val-wet">0.55</span></label>
+            <input id="in-wet" type="range" min="0.10" max="0.95" step="0.02" value="0.55" />
+          </div>
+          <div class="field-group">
+            <label><span>Relative Humidity</span><span class="mono" id="val-hum">65 %</span></label>
+            <input id="in-hum" type="range" min="15" max="95" step="1" value="65" />
+          </div>
+
+          <button id="btn-predict" class="btn btn-primary" style="width:100%; margin-top:6px;">
+            Run Live AgroFormer Prediction
+          </button>
+        </div>
+
+        <div class="studio-results">
+          <div class="result-banner">
+            <img id="res-crop-img" src="/assets/images/crop_wheat.jpg" alt="Selected crop photo" class="result-crop-thumb" />
+            <div>
+              <div class="res-kpi-label">Predicted Yield</div>
+              <div class="res-kpi-val" id="res-yield">-- t/ha</div>
+              <div class="res-kpi-sub" id="res-delta">vs prior season</div>
+            </div>
+            <div>
+              <div class="res-kpi-label">Expected Harvest</div>
+              <div class="res-kpi-val" id="res-prod">-- t</div>
+              <div class="res-kpi-sub" id="res-mode">AgroFormer-Stack</div>
+            </div>
+            <div>
+              <div class="res-kpi-label">90% Conformal CI</div>
+              <div class="res-kpi-val" id="res-ci">--</div>
+              <div class="res-kpi-sub" id="res-ci80">80% CI: --</div>
+            </div>
+          </div>
+
+          <div class="charts-2col">
+            <div class="chart-panel">
+              <div id="chart-consensus" style="height:310px;"></div>
+            </div>
+            <div class="chart-panel">
+              <div id="chart-local-shap" style="height:310px;"></div>
+            </div>
+          </div>
+
+          <div class="advisory-grid" id="advisory-list"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Candidate Crop (Same District)</th>
+                  <th>Predicted (t/ha)</th>
+                  <th>90% Conformal CI</th>
+                  <th>National Mean</th>
+                  <th>Relative Advantage (Z)</th>
+                </tr>
+              </thead>
+              <tbody id="cross-crop-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- India Geo-Climatic Explorer -->
+  <section id="geo" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">33 States &amp; 640 Districts</span>
+          <h2 class="section-title">India Geo-Climatic <span class="serif-italic">Intelligence</span> Explorer</h2>
+        </div>
+        <p class="section-desc">
+          Inspect historical spatial yield disparities, district-level cultivation clusters, and 18-year NASA POWER monsoon trajectories.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="field-group" style="margin:0;">
+          <label for="geo-crop">Crop</label>
+          <select id="geo-crop"></select>
+        </div>
+        <div class="field-group" style="margin:0;">
+          <label for="geo-season">Season</label>
+          <select id="geo-season"></select>
+        </div>
+        <div class="field-group" style="margin:0;">
+          <label for="geo-metric">Map Metric</label>
+          <select id="geo-metric">
+            <option value="Mean Yield (t/ha)">Mean Yield (t/ha)</option>
+            <option value="Seasonal Rainfall (mm)">Seasonal Rainfall (mm)</option>
+            <option value="Surface Soil Wetness">Surface Soil Wetness</option>
+            <option value="Peak Max Temp (°C)">Peak Max Temp (°C)</option>
+          </select>
+        </div>
+        <div class="field-group" style="margin:0;">
+          <label for="geo-ymin">Period Start (–2015)</label>
+          <select id="geo-ymin">
+            <option value="1998">1998–2015 (Full 18 yrs)</option>
+            <option value="2005">2005–2015 (Recent decade)</option>
+            <option value="2010" selected>2010–2015 (Latest 6 yrs)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="charts-2col" style="margin-bottom:20px;">
+        <div class="chart-panel">
+          <div id="chart-india-state" style="height:440px;"></div>
+        </div>
+        <div class="chart-panel">
+          <div id="chart-india-dist" style="height:440px;"></div>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <div id="chart-timeline" style="height:320px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmarks & Published Paper Comparisons -->
+  <section id="benchmarks" class="section section-warm">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Empirical Evaluation (2013–2015 Holdout, N=10,141)</span>
+          <h2 class="section-title">Trending Models vs. <span class="serif-italic">Published</span> Benchmarks</h2>
+        </div>
+        <p class="section-desc">
+          Head-to-head comparison against your previous proposal, persistence baselines, and peer-reviewed studies under strict leakage-free validation.
+        </p>
+      </div>
+
+      <div class="charts-2col" style="margin-bottom:22px;">
+        <div class="chart-panel">
+          <div id="chart-bench-rmse" style="height:460px;"></div>
+        </div>
+        <div class="chart-panel">
+          <div id="chart-bench-mae" style="height:460px;"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Category</th>
+              <th>R²</th>
+              <th>RMSE (t/ha)</th>
+              <th>MAE (t/ha)</th>
+              <th>Food-Crops RMSE</th>
+              <th>Skill vs. Persistence</th>
+            </tr>
+          </thead>
+          <tbody id="bench-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="charts-2col" style="margin-bottom:24px;">
+        <div class="chart-panel">
+          <div id="chart-spatial-r2" style="height:380px;"></div>
+        </div>
+        <div class="chart-panel">
+          <div id="chart-per-crop" style="height:380px;"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Published Study / Baseline</th>
+              <th>Models &amp; Dataset Scope</th>
+              <th>Validation &amp; Flaw Identified</th>
+              <th>AgriPulse-XAI 360 Improvement</th>
+            </tr>
+          </thead>
+          <tbody id="lit-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global XAI, Conformal & Productivity Gain -->
+  <section id="xai" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Transparent Drivers &amp; Economic Impact</span>
+          <h2 class="section-title">TreeSHAP, Attention &amp; <span class="serif-italic">Productivity</span> Lift</h2>
+        </div>
+        <p class="section-desc">
+          Verifying that climate anomalies and moisture dynamics drive forecasts beyond persistence, while calibrated intervals and crop switching improve field returns.
+        </p>
+      </div>
+
+      <div class="charts-2col" style="margin-bottom:20px;">
+        <div class="chart-panel">
+          <div id="chart-global-shap" style="height:410px;"></div>
+        </div>
+        <div class="chart-panel">
+          <div id="chart-ft-attn" style="height:410px;"></div>
+        </div>
+      </div>
+
+      <div class="charts-2col" style="margin-bottom:20px;">
+        <div class="chart-panel">
+          <div id="chart-prod-lift" style="height:360px;"></div>
+        </div>
+        <div class="chart-panel">
+          <div id="chart-conformal-picp" style="height:360px;"></div>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:1.05rem;">Interactive Test-Set SHAP Stress Dependence</h3>
+          <select id="shap-dep-feature" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border-soft);background:var(--bg-cream);font-family:inherit;font-weight:600;">
+            <option value="Temp_Anomaly_C">Temp_Anomaly_C (°C)</option>
+            <option value="Rainfall_Anomaly_Pct">Rainfall_Anomaly_Pct (%)</option>
+            <option value="Yield_Lag1">Yield_Lag1 (t/ha)</option>
+            <option value="Seasonal_Rainfall_mm">Seasonal_Rainfall_mm (mm)</option>
+          </select>
+        </div>
+        <div id="chart-shap-dep" style="height:360px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="section section-warm">
+    <div class="container" style="max-width:920px;">
+      <div style="text-align:center;margin-bottom:32px;">
+        <span class="section-kicker">Methodology &amp; Review Readiness</span>
+        <h2 class="section-title">Frequently Asked Technical Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How much does AgroFormer-Stack improve accuracy and productivity over published papers and the previous project?</summary>
+          <p>
+            On the strict unseen 2013–2015 test split (10,141 samples), <strong>AgroFormer-Stack</strong> reaches <strong>R² = 0.9625</strong>, <strong>RMSE = 3.3372 t/ha</strong>, and <strong>MAE = 0.8029 t/ha</strong>—cutting RMSE by <strong>36.93%</strong> (and MAE by <strong>26.12%</strong>) vs. our re-implementation of <em>Yenkikar et al. (MethodsX, 2025)</em>, by <strong>18.32%</strong> vs. your prior paper's Random Forest, and by <strong>31.02%</strong> vs. Sklearn Gradient Boosting. Across 2,207 held-out multi-crop district-seasons, model-guided crop selection lifts realized ground-truth yield by <strong>+24.44%</strong> over observed district allocations.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Why did the previous log1p and raw-target tree models lose to simple prior-year persistence?</summary>
+          <p>
+            Training on <code>log1p(Yield)</code> introduces Jensen's inequality downward bias when exponentiated back on high-yield Sugarcane, while raw MSE is dominated 88% by Sugarcane variance. Our <strong>Crop-Normalized Huber Residual Anchoring</strong> balances gradients across all 10 crops with zero nonlinear distortion, allowing all five trending 2025–2026 architectures (LightGBM, XGBoost 3.x, CatBoost, FT-Transformer, AgroFormer-Stack) to beat prior-year persistence by up to <strong>+7.49% overall</strong> and <strong>+13.13%</strong> on staple food/oilseed/pulse crops.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>How is temporal and spatial data leakage strictly prevented?</summary>
+          <p>
+            Every lag feature (<code>Yield_Lag1..3</code>, <code>Roll3_Mean</code>, <code>State_Crop_Expanding_Mean</code>, <code>Past_Rain_Baseline</code>) is computed strictly on years <code>&lt; t</code>. Training (`1998–2010`), meta-blending (`2011`), Mondrian conformal calibration (`2012`), and test (`2013–2015`) are strictly separated chronologically, supplemented by 5-fold state-held-out zero-lag spatial validation (`R² = 0.8193` for Weather-Only XGBoost 3.x).
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#ffffff;font-size:1.05rem;">AgriPulse 360</strong> · Department of CSE (AI/ML), Galgotias University, Greater Noida, India
+        <div style="font-size:0.8rem;margin-top:4px;opacity:0.8;">
+          Authors: Agrim Sharma &amp; Aditya Narayan Tiwari · Data: Govt. of India APY + NASA POWER MERRA-2 Agro-Climatology
+        </div>
+      </div>
+      <div style="font-size:0.82rem;">
+        Powered by CatBoost · LightGBM · XGBoost 3.x · PyTorch FT-Transformer · Mondrian Conformal · TreeSHAP
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
